@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b3a8c">
+<title>Dicta · Version d'essai</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="view"></div>
+
+<nav class="tabs" id="tabs" aria-label="Navigation principale">
+  <a href="#accueil" data-r="accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></a>
+  <a href="#dictees" data-r="dictees"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h3l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span>Dictées</span></a>
+  <a href="#regles" data-r="regles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg><span>Règles</span></a>
+  <a href="#mots" data-r="mots"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M9 3v18M12 8h4M12 12h4"/></svg><span>Mots</span></a>
+</nav>
+<div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastB" type="button">Annuler</button></div>
+<div id="modal"></div>
+
+<script src="data.js"></script>
+<script src="regles/orthographe.js"></script>
+<script src="regles/homophones.js"></script>
+<script src="regles/accords.js"></script>
+<script src="regles/conjugaison.js"></script>
+<script src="regles/ponctuation.js"></script>
+<script src="regles/grammaire.js"></script>
+<script src="vocabulaire/themes-1.js"></script>
+<script src="vocabulaire/themes-2.js"></script>
+<script src="vocabulaire/themes-3.js"></script>
+<script src="audio/manifeste.js"></script>
+<script src="correction.js"></script>
+<script src="essai.js"></script>
+<script data-goatcounter="https://dicta-ci.goatcounter.com/count" data-goatcounter-settings='{"path":"/essai/"}' async src="https://gc.zgo.at/count.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

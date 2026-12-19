@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dicta · Téléchargements</title>
+<meta name="theme-color" content="#1B3A8C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<style>
+  :root { --encre:#1B3A8C; --marge:#E03A3E; --jaune:#FFD84D; --papier:#FDFCF7; --ligne:#C9D6F0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:#1d2433;
+    background: var(--papier) repeating-linear-gradient(transparent 0 31px, var(--ligne) 31px 32px); min-height:100vh; }
+  main { max-width:520px; margin:0 auto; padding:20px 18px 40px 34px; border-left:3px solid var(--marge); min-height:100vh; }
+  h1 { color:var(--encre); font-size:1.4rem; margin:4px 0 18px; }
+  .carte { background:#fff; border:1px solid #dde3f0; border-radius:14px; padding:18px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+  .total { text-align:center; }
+  .total .n { font-size:4rem; font-weight:800; color:var(--encre); line-height:1; font-variant-numeric: tabular-nums; }
+  .total .l { color:#555; margin-top:6px; }
+  .delta { display:inline-block; margin-top:10px; background:var(--jaune); border-radius:20px; padding:3px 12px; font-weight:600; }
+  .petit { font-size:.85rem; color:#667; }
+  table { width:100%; border-collapse:collapse; }
+  td { padding:7px 0; border-bottom:1px solid #eef; } td:last-child { text-align:right; font-weight:700; color:var(--encre); font-variant-numeric: tabular-nums; }
+  button, .bouton { font:inherit; border:0; border-radius:10px; padding:11px 14px; background:var(--encre); color:#fff; cursor:pointer; text-decoration:none; display:inline-block; }
+  .bouton.vert { background:#1f9d55; }
+  .ligne-boutons { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  input { width:100%; font:inherit; padding:9px; border:1px solid #ccd; border-radius:8px; }
+  code { word-break:break-all; background:#f2f4fa; padding:2px 5px; border-radius:5px; font-size:.85rem; }
+  .erreur { color:var(--marge); font-weight:600; }
+  svg.graphe { width:100%; height:110px; display:block; }
+  details summary { cursor:pointer; color:var(--encre); font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dicta · Téléchargements</h1>
+
+  <div class="carte total">
+    <div class="n" id="total">…</div>
+    <div class="l">téléchargements de l'APK</div>
+    <div id="delta"></div>
+    <div class="petit" id="maj"></div>
+    <div class="ligne-boutons" style="justify-content:center">
+      <button id="actualiser">Actualiser</button>
+    </div>
+  </div>
+
+  <div class="carte" id="carte-graphe" hidden>
+    <strong>Évolution</strong>
+    <svg class="graphe" id="graphe" viewBox="0 0 300 110" preserveAspectRatio="none" role="img" aria-label="Évolution du total"></svg>
+    <div class="petit" id="legende-graphe"></div>
+  </div>
+
+  <div class="carte">
+    <strong>Par version</strong>
+    <table id="versions"><tr><td class="petit">Chargement…</td><td></td></tr></table>
+  </div>
+
+  <div class="carte">
+    <strong>Visites, installations, élèves actifs</strong>
+    <p class="petit">Les visites de la page, les clics sur « Télécharger », les installations (premier lancement de l'appli) et les élèves actifs chaque jour sont sur GoatCounter.</p>
+    <a class="bouton" href="https://dicta-ci.goatcounter.com" target="_blank" rel="noopener">Ouvrir les statistiques détaillées</a>
+  </div>
+
+  <div class="carte">
+    <strong>Lien à partager</strong>
+    <p class="petit">La page de téléchargement de Dicta :</p>
+    <code id="page">https://kouakoukouabenan-blip.github.io/dicta-telecharger/</code>
+    <p class="petit">Ou le lien direct vers le fichier (toujours la dernière version) :</p>
+    <code id="lien"></code>
+    <div class="ligne-boutons">
+      <button id="copier">Copier le lien de la page</button>
+      <a class="bouton vert" id="whatsapp" target="_blank" rel="noopener">Partager sur WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="carte">
+    <details>
+      <summary>Réglages</summary>
+      <p class="petit">Dépôt GitHub <b>public</b> qui contient les versions de Dicta :</p>
+      <input id="depot" placeholder="propriétaire/dépôt">
+      <div class="ligne-boutons"><button id="enregistrer">Enregistrer</button></div>
+      <p class="petit">Bon à savoir : GitHub compte chaque téléchargement du fichier, pas chaque personne. Si quelqu'un télécharge deux fois, cela compte deux fois. Le chiffre se met à jour avec quelques minutes de retard.</p>
+    </details>
+  </div>
+</main>
+
+<script>
+const DEPOT_PAR_DEFAUT = 'kouakoukouabenan-blip/dicta-telecharger';
+const FICHIER = 'Dicta.apk';
+const $ = id => document.getElementById(id);
+const depot = () => localStorage.getItem('depot') || DEPOT_PAR_DEFAUT;
+const nf = n => n.toLocaleString('fr-FR');
+
+function historique() { try { return JSON.parse(localStorage.getItem('historique:' + depot())) || []; } catch { return []; } }
+
+function afficherLien() {
+  const lien = `https://github.com/${depot()}/releases/latest/download/${FICHIER}`;
+  $('lien').textContent = lien;
+  $('whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(
+    "Télécharge Dicta, l'application pour s'entraîner à la dictée et préparer le BEPC et le BAC : " + $('page').textContent);
+  $('depot').value = depot();
+}
+
+function afficher(donnees, horsLigne) {
+  $('total').textContent = nf(donnees.total);
+  const h = historique();
+  // Gain depuis le début de la journée
+  const debutJour = new Date(); debutJour.setHours(0,0,0,0);
+  const avant = [...h].reverse().find(p => p.t < debutJour.getTime());
+  const gain = avant ? donnees.total - avant.n : null;
+  $('delta').innerHTML = gain !== null ? `<span class="delta">+${nf(gain)} aujourd'hui</span>` : '';
+  $('maj').textContent = (horsLigne ? 'Hors ligne · dernier relevé le ' : 'Relevé le ') +
+    new Date(donnees.t).toLocaleString('fr-FR', { dateStyle:'short', timeStyle:'short' });
+  $('versions').innerHTML = donnees.versions.length
+    ? donnees.versions.map(v => `<tr><td>${v.nom}<br><span class="petit">${new Date(v.date).toLocaleDateString('fr-FR')}</span></td><td>${nf(v.n)}</td></tr>`).join('')
+    : '<tr><td class="petit">Aucune version publiée pour l’instant.</td><td></td></tr>';
+  dessinerGraphe(h);
+}
+
+function dessinerGraphe(h) {
+  // Un point par jour (le dernier relevé du jour)
+  const parJour = new Map();
+  for (const p of h) parJour.set(new Date(p.t).toDateString(), p);
+  const pts = [...parJour.values()].slice(-30);
+  if (pts.length < 2) { $('carte-graphe').hidden = true; return; }
+  $('carte-graphe').hidden = false;
+  const min = Math.min(...pts.map(p => p.n)), max = Math.max(...pts.map(p => p.n)) || 1;
+  const x = i => (i / (pts.length - 1)) * 296 + 2;
+  const y = n => 104 - ((n - min) / Math.max(1, max - min)) * 96;
+  const d = pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.n).toFixed(1)}`).join(' ');
+  $('graphe').innerHTML = `<path d="${d} L298,108 L2,108 Z" fill="#1B3A8C22"/><path d="${d}" fill="none" stroke="#1B3A8C" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
+  const f = t => new Date(t).toLocaleDateString('fr-FR', { day:'numeric', month:'short' });
+  $('legende-graphe').textContent = `Du ${f(pts[0].t)} au ${f(pts.at(-1).t)} : de ${nf(pts[0].n)} à ${nf(pts.at(-1).n)}`;
+}
+
+async function actualiser() {
+  $('actualiser').disabled = true;
+  try {
+    const r = await fetch(`https://api.github.com/repos/${depot()}/releases?per_page=100`, { cache: 'no-store' });
+    if (r.status === 404) throw new Error("Dépôt introuvable. Vérifie qu'il existe et qu'il est public (Réglages en bas).");
+    if (!r.ok) throw new Error('GitHub ne répond pas (code ' + r.status + '). Réessaie dans un moment.');
+    const releases = await r.json();
+    const versions = releases.map(rel => ({
+      nom: rel.name || rel.tag_name,
+      date: rel.published_at || rel.created_at,
+      n: rel.assets.filter(a => a.name.toLowerCase().endsWith('.apk')).reduce((s, a) => s + a.download_count, 0)
+    }));
+    const donnees = { t: Date.now(), total: versions.reduce((s, v) => s + v.n, 0), versions };
+    localStorage.setItem('dernier:' + depot(), JSON.stringify(donnees));
+    const h = historique(); h.push({ t: donnees.t, n: donnees.total });
+    localStorage.setItem('historique:' + depot(), JSON.stringify(h.slice(-2000)));
+    afficher(donnees, false);
+  } catch (e) {
+    const dernier = JSON.parse(localStorage.getItem('dernier:' + depot()) || 'null');
+    if (dernier) afficher(dernier, true); else $('total').textContent = '–';
+    $('maj').innerHTML = `<span class="erreur">${e.message.includes('fetch') ? 'Pas de connexion internet.' : e.message}</span>`;
+  } finally { $('actualiser').disabled = false; }
+}
+
+$('actualiser').onclick = actualiser;
+$('copier').onclick = async () => {
+  try { await navigator.clipboard.writeText($('page').textContent); $('copier').textContent = 'Lien copié ✓'; }
+  catch { prompt('Copie ce lien :', $('page').textContent); }
+  setTimeout(() => $('copier').textContent = 'Copier le lien de la page', 2000);
+};
+$('enregistrer').onclick = () => {
+  const v = $('depot').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/+$/, '');
+  if (!/^[\w.-]+\/[\w.-]+$/.test(v)) { alert('Écris le dépôt sous la forme propriétaire/dépôt'); return; }
+  localStorage.setItem('depot', v); afficherLien(); actualiser();
+};
+afficherLien(); actualiser();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
