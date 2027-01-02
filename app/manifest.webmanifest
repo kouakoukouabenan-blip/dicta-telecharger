@@ -1,0 +1,15 @@
+{
+  "name": "Dicta",
+  "short_name": "Dicta",
+  "description": "La dictée et l'orthographe pour réussir le BEPC et le BAC",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1b3a8c",
+  "theme_color": "#1b3a8c",
+  "lang": "fr",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

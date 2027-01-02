@@ -1,0 +1,10 @@
+{
+  "name": "Dicta · Téléchargements",
+  "short_name": "Compteur Dicta",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FDFCF7",
+  "theme_color": "#1B3A8C",
+  "lang": "fr",
+  "icons": [{ "src": "icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

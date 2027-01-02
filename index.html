@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dicta · La dictée et l'orthographe pour réussir le BEPC et le BAC</title>
+<meta name="description" content="Dicta : des dictées lues à voix haute, une correction expliquée mot par mot, 110 leçons de français (orthographe, grammaire, conjugaison) et du vocabulaire. Gratuit, pour Android.">
+<meta name="theme-color" content="#1b3a8c">
+<meta property="og:title" content="Dicta · Prépare le BEPC et le BAC">
+<meta property="og:description" content="Dictées lues à voix haute, correction expliquée, règles et vocabulaire. Gratuit pour Android.">
+<meta property="og:image" content="https://kouakoukouabenan-blip.github.io/dicta-telecharger/partage.png">
+<link rel="icon" href="icon.svg">
+<style>
+@font-face{font-family:Lexend;font-weight:800;font-display:swap;src:url(fonts/lexend-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Lexend;font-weight:700;font-display:swap;src:url(fonts/lexend-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Atkinson;font-weight:400;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Atkinson;font-weight:700;font-display:swap;src:url(fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2")}
+:root{--ink:#1b3a8c;--red:#e03a3e;--hl:#ffd84d;--bg:#f2f5fb;--text:#17203a;--muted:#566079;--line:#c4d1f1}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 Atkinson,system-ui,sans-serif;color:var(--text);background:var(--bg)}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.15;margin:0}
+.hero{background:var(--ink);color:#fff;padding:28px 20px 40px;text-align:center;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:10px;background:repeating-linear-gradient(90deg,#fff2 0 18px,transparent 18px 36px)}
+.logo{width:84px;height:84px;border-radius:22px;box-shadow:0 8px 24px #0004}
+.hero h1{font-size:44px;font-weight:800;margin:14px 0 6px}
+.hero p{max-width:440px;margin:0 auto 22px;font-size:19px;opacity:.95}
+.hero mark{background:var(--hl);color:var(--ink);padding:0 4px;border-radius:4px}
+.btn{display:block;max-width:360px;margin:10px auto;padding:16px 18px;border-radius:16px;font:700 19px Lexend,system-ui,sans-serif;text-decoration:none;text-align:center}
+.btn.dl{background:var(--hl);color:var(--ink);box-shadow:0 4px 0 #c9a516}
+.btn.essai{background:transparent;color:#fff;border:2px solid #fff8}
+.btn small{display:block;font:400 13px Atkinson,system-ui,sans-serif;opacity:.8;margin-top:2px}
+main{max-width:640px;margin:0 auto;padding:10px 18px 40px}
+section{margin:28px 0}
+h2{font-size:24px;color:var(--ink);margin-bottom:12px}
+.grille{display:grid;gap:12px}
+.carte{background:#fff;border-radius:16px;padding:16px 16px 14px 22px;border-left:5px solid var(--red);box-shadow:0 1px 0 #dfe6f6,0 8px 24px -14px #1b3a8c55}
+.carte h3{font-size:18px;margin-bottom:4px}
+.carte p{margin:0;color:var(--muted)}
+ol.etapes{counter-reset:e;list-style:none;padding:0;margin:14px 0}
+ol.etapes li{counter-increment:e;position:relative;background:#fff;border-radius:14px;padding:12px 14px 12px 54px;margin:10px 0;box-shadow:0 1px 0 #dfe6f6}
+ol.etapes li::before{content:counter(e);position:absolute;left:12px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font:700 16px/30px Lexend,system-ui,sans-serif;text-align:center}
+q{quotes:"« " " »";font-style:italic;color:var(--muted)}
+h3.sous{font-size:19px;color:var(--ink);margin:22px 0 8px}
+details{background:#fff;border-radius:14px;margin:8px 0;padding:0 14px;box-shadow:0 1px 0 #dfe6f6}
+details summary{cursor:pointer;padding:13px 0;font-weight:700;color:var(--ink)}
+details p{margin:0 0 14px}
+.note{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:12px 14px;color:var(--muted);font-size:15px}
+a.carte.lien{display:block;text-decoration:none;color:inherit}
+.carte.tiktok{border-left-color:#111}
+.cta{display:inline-block;margin-top:8px;font:700 16px Lexend,system-ui,sans-serif;color:var(--ink)}
+.liens-hero{margin:4px 0 0;font-size:15px;line-height:1.9}.liens-hero a{color:#fff;opacity:.85}
+.seulement-iphone{display:none}
+html.iphone .seulement-iphone{display:block}html.iphone .pas-iphone,html.iphone a.btn.dl[href$=".apk"]{display:none}
+html.iphone #installer,html.iphone .liens-hero{display:none}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 18px 40px}
+</style>
+<script data-goatcounter="https://dicta-ci.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+  // Sur iPhone/iPad, on montre l'installation par Safari au lieu de l'APK Android.
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('iphone');
+</script>
+</head>
+<body>
+<header class="hero">
+  <img class="logo" src="icon.svg" alt="">
+  <h1>Dicta</h1>
+  <p>Entraîne-toi à la <mark>dictée</mark> et à l'orthographe pour réussir le BEPC et le BAC, même sans internet.</p>
+  <a class="btn dl" href="https://github.com/kouakoukouabenan-blip/dicta-telecharger/releases/latest/download/Dicta.apk" data-goatcounter-click="telechargement" data-goatcounter-title="Télécharger l'APK (haut)">
+    Télécharger Dicta<small>Android · gratuit · version 0.15</small></a>
+  <p class="liens-hero"><a href="#installer" class="pas-iphone">Comment l'installer ? Lis les étapes</a><br><a href="#iphone" class="pas-iphone">Tu as un iPhone ? C'est par ici</a></p>
+  <a class="btn dl seulement-iphone" href="#iphone" data-goatcounter-click="iphone-etapes" data-goatcounter-title="Voir les étapes iPhone">
+    Installer Dicta sur iPhone<small>gratuit · sans App Store</small></a>
+  <a class="btn essai" href="essai/" data-goatcounter-click="essai" data-goatcounter-title="Essayer dans le navigateur">
+    Essayer maintenant<small>sans rien installer</small></a>
+</header>
+
+<main>
+  <section>
+    <h2>Ce que tu trouves dans Dicta</h2>
+    <div class="grille">
+      <div class="carte"><h3>Des dictées comme en classe</h3><p>Une vraie voix lit le texte en entier, puis groupe par groupe, avec la ponctuation. Mode entraînement ou mode examen BEPC.</p></div>
+      <div class="carte"><h3>Une correction expliquée</h3><p>Chaque faute est soulignée en rouge, avec la règle qui explique pourquoi, mot par mot.</p></div>
+      <div class="carte"><h3>110 leçons de français</h3><p>Orthographe, homophones, accords, conjugaison, grammaire, ponctuation : expliqués simplement, avec des exercices.</p></div>
+      <div class="carte"><h3>Du vocabulaire</h3><p>13 thèmes de mots, le mot du jour et ton carnet de mots difficiles.</p></div>
+    </div>
+  </section>
+
+  <section id="installer">
+    <h2>Comment l'installer</h2>
+    <p>Dicta n'est pas encore sur le Play Store. Ton téléphone va donc afficher des avertissements : c'est normal pour toute application installée en dehors du Play Store. Voici quoi faire à chaque écran.</p>
+    <ol class="etapes">
+      <li><b>Appuie sur « Télécharger Dicta »</b> depuis ton téléphone Android, dans Chrome de préférence.</li>
+      <li>Chrome peut dire <q>Ce type de fichier peut être dangereux</q> : appuie sur <b>Télécharger quand même</b>.</li>
+      <li>Quand le téléchargement est fini, appuie sur <b>Ouvrir</b> (ou ouvre <b>Dicta.apk</b> dans tes Téléchargements).</li>
+      <li>Le téléphone dit <q>Pour votre sécurité, votre téléphone n'est pas autorisé à installer des applications inconnues</q> : appuie sur <b>Paramètres</b>, active <b>Autoriser cette source</b>, puis reviens en arrière.</li>
+      <li>Appuie sur <b>Installer</b>.</li>
+      <li>Si Google Play Protect affiche <q>Application bloquée</q> ou <q>Application non sécurisée</q> : appuie sur <b>Plus de détails</b>, puis <b>Installer quand même</b>. S'il propose d'envoyer l'appli pour analyse, tu peux répondre <b>Ne pas envoyer</b>.</li>
+      <li>C'est fini : appuie sur <b>Ouvrir</b>. Tu trouveras Dicta avec tes autres applications.</li>
+    </ol>
+
+    <h3 class="sous">Ça bloque encore ?</h3>
+    <details><summary>Sur Samsung : « Blocage automatique » ou « Auto Blocker »</summary>
+      <p>Va dans <b>Paramètres › Sécurité et confidentialité › Blocage automatique</b> et désactive-le le temps d'installer Dicta. Tu pourras le réactiver ensuite.</p></details>
+    <details><summary>Sur Xiaomi, Redmi, Tecno, Infinix, itel : une analyse de sécurité</summary>
+      <p>Attends la fin de l'analyse, puis appuie sur <b>Installer quand même</b> ou <b>Continuer l'installation</b>. Si on te demande de te connecter à un compte, tu peux fermer cette fenêtre et réessayer.</p></details>
+    <details><summary>« Application non installée »</summary>
+      <p>Il y a souvent déjà une ancienne version de Dicta sur le téléphone. Désinstalle-la (appui long sur l'icône › <b>Désinstaller</b>), puis ouvre de nouveau Dicta.apk. Vérifie aussi qu'il reste au moins 100 Mo de place libre.</p></details>
+    <details><summary>Je ne trouve pas le fichier téléchargé</summary>
+      <p>Ouvre l'application <b>Fichiers</b> (ou <b>Mes fichiers</b>), puis le dossier <b>Téléchargements</b> (ou <b>Download</b>). Appuie sur <b>Dicta.apk</b>.</p></details>
+    <details><summary>Est-ce que c'est sans danger ?</summary>
+      <p>Oui. Ces avertissements s'affichent pour toutes les applications qui ne viennent pas du Play Store. Dicta ne demande ni compte, ni numéro de téléphone, ni accès à tes contacts. Télécharge-la seulement depuis cette page.</p></details>
+
+    <a class="btn dl" style="margin-top:18px" href="https://github.com/kouakoukouabenan-blip/dicta-telecharger/releases/latest/download/Dicta.apk" data-goatcounter-click="telechargement" data-goatcounter-title="Télécharger l'APK (bas)">Télécharger Dicta<small>environ 35 Mo · Android 7 ou plus récent</small></a>
+    <p class="note">Dicta ne demande ni compte, ni numéro de téléphone. Tes notes restent sur ton téléphone. Nous comptons seulement, de façon anonyme, le nombre d'installations.</p>
+  </section>
+  <section id="iphone">
+    <h2>Sur iPhone ou iPad</h2>
+    <p>Dicta n'est pas sur l'App Store, mais tu peux l'installer depuis Safari en une minute. Elle marche ensuite comme une vraie application, même sans internet.</p>
+    <ol class="etapes">
+      <li>Ouvre cette page dans <b>Safari</b> (pas dans WhatsApp, Facebook ou TikTok : appuie sur ⋯ puis « Ouvrir dans Safari »).</li>
+      <li>Appuie sur <a href="app/" data-goatcounter-click="iphone-ouvrir" data-goatcounter-title="Ouvrir Dicta web"><b>Ouvrir Dicta</b></a>.</li>
+      <li>Appuie sur le bouton <b>Partager</b> (le carré avec une flèche vers le haut, en bas ou en haut de l'écran).</li>
+      <li>Descends et choisis <b>Sur l'écran d'accueil</b>, puis appuie sur <b>Ajouter</b>.</li>
+      <li>L'icône Dicta apparaît sur ton écran d'accueil : c'est par elle qu'il faut ouvrir Dicta, pour garder tes notes.</li>
+    </ol>
+    <a class="btn dl" href="app/" data-goatcounter-click="iphone-ouvrir" data-goatcounter-title="Ouvrir Dicta web (bouton)">Ouvrir Dicta<small>puis Partager › Sur l'écran d'accueil</small></a>
+    <p class="note">Sur iPhone, tout marche sauf « Créer ma dictée à partir d'une photo ». Pour la voix, vérifie que le bouton silencieux sur le côté du téléphone n'est pas activé.</p>
+  </section>
+
+  <section id="auteur">
+    <h2>Du même professeur</h2>
+    <div class="grille">
+      <a class="carte lien" href="https://litterae.app/" target="_blank" rel="noopener" data-goatcounter-click="pub-litterae" data-goatcounter-title="Litterae">
+        <h3>Litterae</h3><p>L'application pour réussir la dissertation littéraire.</p><span class="cta">Découvrir Litterae ›</span></a>
+      <a class="carte lien tiktok" href="https://www.tiktok.com/@profdonatien" target="_blank" rel="noopener" data-goatcounter-click="pub-tiktok" data-goatcounter-title="TikTok @profdonatien">
+        <h3>Prof Donatien sur TikTok</h3><p>Des astuces de français en vidéo. Plus de 130 000 abonnés.</p><span class="cta">S'abonner à @profdonatien ›</span></a>
+    </div>
+  </section>
+</main>
+<footer>Dicta · par Prof Donatien · fait en Côte d'Ivoire pour les élèves du collège et du lycée</footer>
+</body>
+</html>
